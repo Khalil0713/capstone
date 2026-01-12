@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUPSMB Admin Portal</title>
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+</head>
+
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <h2>PUPSMB Admin</h2>
+            <button class="admin-close-btn" id="adminCloseSidebar">×</button>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="#" class="active" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="reports">Manage Reports</a>
+            <a href="#" data-page="announcements">Announcements</a>
+            <a href="#" data-page="requirements">Requirements</a>
+            <a href="#" data-page="settings">Settings</a>
+            <a href="signin.html" class="logout">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <!-- Header -->
+        <header class="admin-header">
+            <button class="mobile-menu-btn" id="menuBtn">☰</button>
+            <h1 id="adminPageTitle">Dashboard</h1>
+        </header>
+
+        <!-- PAGE: Dashboard -->
+        <section class="admin-page" id="dashboardPage">
+
+            <!-- Dashboard Hero -->
+            <section class="dashboard-hero">
+                <h2>📊 Safety Analytics Dashboard</h2>
+                <p>Overview of campus safety reports and student engagement.</p>
+            </section>
+
+            <!-- Stats / Analytics Cards -->
+            <section class="stats analytics">
+                <div class="stat-card analytic-card">
+                    <h3 id="totalReports">0</h3>
+                    <p>Total Reports Submitted</p>
+                    <span class="trend up" id="reportsTrend">▲ +0 this month</span>
+                </div>
+
+                <div class="stat-card analytic-card">
+                    <h3 id="resolvedReports">0</h3>
+                    <p>Resolved Reports</p>
+                    <span class="trend down" id="pendingTrend">▼ 0 pending</span>
+                </div>
+
+                <div class="stat-card analytic-card">
+                    <h3 id="riskLevel">Low</h3>
+                    <p>Campus Risk Level</p>
+                    <span class="status safe" id="riskStatus">● Safe</span>
+                </div>
+            </section>
+
+            <!-- Report Status Breakdown -->
+            <section class="analytics-panel">
+                <h3>📈 Report Status Breakdown</h3>
+
+                <div class="progress-item">
+                    <label>Resolved</label>
+                    <div class="progress-bar">
+                        <div class="progress resolved" id="resolvedBar" style="width: 0%;">0%</div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Under Review</label>
+                    <div class="progress-bar">
+                        <div class="progress review" id="reviewBar" style="width: 0%;">0%</div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <label>Pending</label>
+                    <div class="progress-bar">
+                        <div class="progress pending" id="pendingBar" style="width: 0%;">0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Engagement -->
+            <section class="analytics-panel">
+                <h3>👥 Student Engagement</h3>
+                <ul class="engagement-list" id="engagementList">
+                    <li>✔ Anonymous reporting enabled</li>
+                    <li>✔ Secure review process</li>
+                    <li>✔ Campus safety monitoring</li>
+                </ul>
+            </section>
+
+        </section>
+
+        <!-- PAGE: Reports -->
+        <section class="admin-page hidden" id="reportsPage">
+            <p class="anon-note"><strong>Anonymous Notice:</strong> All reports in this system are automatically anonymous for everyone’s safety and protection.</p>
+
+            <h2 class="section-title">All Reports</h2>
+            <table class="admin-table" id="allReportsTable">
+                <tr>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                <!-- Dynamic report rows go here -->
+            </table>
+        </section>
+
+      <!-- ADMIN: ANNOUNCEMENTS (editable) -->
+<section class="admin-page hidden" id="announcementsPage">
+    <h2 class="section-title">📢 Campus Announcements</h2>
+
+    <p class="anon-note">
+        <strong>Important:</strong> Manage announcements here. Students will see them automatically.
+    </p>
+
+    <!-- Form to create a new announcement -->
+    <form id="announcementForm">
+        <label>Title *</label>
+        <input type="text" name="title" placeholder="Enter announcement title" required>
+
+        <label>Content *</label>
+        <textarea name="content" placeholder="Write the announcement..." required></textarea>
+
+        <label>Tag (Optional)</label>
+        <input type="text" name="tag" placeholder="Ex: Welcome, Alert">
+
+        <button type="submit" class="primary-btn">Add Announcement</button>
+    </form>
+
+    <!-- List of existing announcements -->
+    <div id="adminAnnouncementsList">
+        <!-- Dynamically filled with JS -->
+        <div class="announcement-card">
+            <span class="announcement-tag welcome">Welcome</span>
+            <h3>Welcome to PUP Santa Maria!</h3>
+            <p>We warmly welcome all freshmen and returning students.</p>
+            <small>Office of the Campus Director</small>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+    </div>
+</section>
+
+
+        <!-- PAGE: Requirements -->
+<section class="admin-page hidden" id="requirementsPage">
+    <h2 class="section-title">📄 Report Requirements (PUPSMB)</h2>
+
+    <p class="anon-note">
+        <strong>Important:</strong> All incident reports submitted to the PUP
+        Santa Maria Campus must comply with the official documentation requirements.
+    </p>
+
+    <div class="analytics-panel">
+        <h3>📌 Required Information</h3>
+        <ul class="engagement-list">
+            <li>✔ Incident title or brief description</li>
+            <li>✔ Date filed</li>
+            <li>✔ Detailed description of the incident</li>
+            <li>✔ Program and section of the concerned student</li>
+            <li>✔ Nature of the concern or complaint</li>
+            <li>✔ Action taken by the office</li>
+            <li>✔ Result or resolution</li>
+            <li>✔ Confirmation and signature of the concerned student</li>
+        </ul>
+    </div>
+
+    <div class="analytics-panel">
+        <h3>📥 Official Incident Report Template</h3>
+        <p>
+            Download the official PUPSMB Incident Report Form below.
+            This template must be used for all formal incident documentation.
+        </p>
+
+        <a
+            href="incident-report-form.html"
+            download="PUPSMB-Incident-Report-Form.html"
+            class="primary-btn"
+        >
+            ⬇ Download Incident Report Template
+        </a>
+    </div>
+</section>
+
+
+        <!-- PAGE: Settings & Dashboard Customization -->
+        <section class="admin-page hidden" id="settingsPage">
+            <h2 class="section-title">Settings & Dashboard Customization</h2>
+
+            <h3>📊 Analytics Dashboard Settings</h3>
+            <div class="settings-item">
+                <label for="inputTotalReports">Total Reports Submitted:</label>
+                <input type="number" id="inputTotalReports" min="0">
+            </div>
+            <div class="settings-item">
+                <label for="inputResolvedReports">Resolved Reports:</label>
+                <input type="number" id="inputResolvedReports" min="0">
+            </div>
+            <div class="settings-item">
+                <label for="inputPendingReports">Pending Reports:</label>
+                <input type="number" id="inputPendingReports" min="0">
+            </div>
+            <div class="settings-item">
+                <label for="inputRiskLevel">Campus Risk Level:</label>
+                <select id="inputRiskLevel">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <h4>Report Status Breakdown (%)</h4>
+            <div class="settings-item">
+                <label for="inputResolvedPercent">Resolved:</label>
+                <input type="number" id="inputResolvedPercent" min="0" max="100">
+            </div>
+            <div class="settings-item">
+                <label for="inputReviewPercent">Under Review:</label>
+                <input type="number" id="inputReviewPercent" min="0" max="100">
+            </div>
+            <div class="settings-item">
+                <label for="inputPendingPercent">Pending:</label>
+                <input type="number" id="inputPendingPercent" min="0" max="100">
+            </div>
+
+            <h4>Student Engagement Points</h4>
+            <div class="settings-item">
+                <label for="inputEngagement1">Engagement 1:</label>
+                <input type="text" id="inputEngagement1">
+            </div>
+            <div class="settings-item">
+                <label for="inputEngagement2">Engagement 2:</label>
+                <input type="text" id="inputEngagement2">
+            </div>
+            <div class="settings-item">
+                <label for="inputEngagement3">Engagement 3:</label>
+                <input type="text" id="inputEngagement3">
+            </div>
+
+            <button class="primary-btn" id="saveDashboardSettingsBtn">Save Dashboard Settings</button>
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

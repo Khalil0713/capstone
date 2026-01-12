@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PUPSMB Incident Report Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { text-align: center; border-bottom: 2px solid #800000; padding-bottom: 20px; margin-bottom: 30px; }
+        .form-section { margin-bottom: 25px; }
+        .form-field { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, textarea, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        textarea { height: 80px; resize: vertical; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; }
+        .checkbox-item { display: flex; align-items: center; }
+        .signature-section { margin-top: 40px; border-top: 1px solid #ccc; padding-top: 20px; }
+        .note { background: #f9f9f9; padding: 15px; border-left: 4px solid #800000; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>POLYTECHNIC UNIVERSITY OF THE PHILIPPINES</h1>
+        <h2>SANTA MARIA BRANCH</h2>
+        <h3>INCIDENT REPORT FORM</h3>
+        <p><em>Confidential and Anonymous Reporting System</em></p>
+    </div>
+
+    <div class="form-section">
+        <h3>Report Information</h3>
+
+        <div class="form-field">
+            <label>Date of Incident:</label>
+            <input type="date" placeholder="Select date">
+        </div>
+
+        <div class="form-field">
+            <label>Time of Incident:</label>
+            <input type="time" placeholder="Select time">
+        </div>
+
+        <div class="form-field">
+            <label>Location of Incident:</label>
+            <input type="text" placeholder="Specific location on campus">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Reporting Person Information</h3>
+
+        <div class="form-field">
+            <label>Full Name:</label>
+            <input type="text" placeholder="Your full name">
+        </div>
+
+        <div class="form-field">
+            <label>Student ID Number:</label>
+            <input type="text" placeholder="Your student ID">
+        </div>
+
+        <div class="form-field">
+            <label>Program/Year Level:</label>
+            <input type="text" placeholder="e.g., BSIT-3, BSCS-4">
+        </div>
+
+        <div class="form-field">
+            <label>Contact Number:</label>
+            <input type="tel" placeholder="Your contact number">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Incident Details</h3>
+
+        <div class="form-field">
+            <label>Detailed Description of Incident:</label>
+            <textarea placeholder="Please provide a complete and detailed description of what happened, including sequence of events, individuals involved, and any other relevant information."></textarea>
+        </div>
+
+        <div class="form-field">
+            <label>Type of Incident (check all that apply):</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="bullying"> <label for="bullying">Bullying/Harassment</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="theft"> <label for="theft">Theft</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="vandalism"> <label for="vandalism">Vandalism</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="assault"> <label for="assault">Assault</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="drugs"> <label for="drugs">Drug Abuse</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="sexual"> <label for="sexual">Sexual Harassment</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="cyber"> <label for="cyber">Cyberbullying</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="discrimination"> <label for="discrimination">Discrimination</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="other"> <label for="other">Other:</label>
+                    <input type="text" placeholder="Specify" style="width: 150px; margin-left: 5px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Witnesses (if any)</h3>
+
+        <div class="form-field">
+            <label>Witness 1:</label>
+            <input type="text" placeholder="Name and contact information">
+        </div>
+
+        <div class="form-field">
+            <label>Witness 2:</label>
+            <input type="text" placeholder="Name and contact information">
+        </div>
+
+        <div class="form-field">
+            <label>Witness 3:</label>
+            <input type="text" placeholder="Name and contact information">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Immediate Action Taken</h3>
+
+        <div class="form-field">
+            <label>What immediate actions were taken after the incident?</label>
+            <textarea placeholder="Describe any immediate responses, notifications, or actions taken."></textarea>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Recommended Actions</h3>
+
+        <div class="form-field">
+            <label>What actions do you recommend to prevent similar incidents?</label>
+            <textarea placeholder="Suggestions for improvement, additional security measures, etc."></textarea>
+        </div>
+    </div>
+
+    <div class="signature-section">
+        <h3>Declaration</h3>
+
+        <div class="form-field">
+            <label>Signature of Reporting Person:</label>
+            <input type="text" placeholder="Full name or digital signature">
+        </div>
+
+        <div class="form-field">
+            <label>Date of Report:</label>
+            <input type="date">
+        </div>
+    </div>
+
+    <div class="note">
+        <strong>Important Notes:</strong>
+        <ul>
+            <li>All reports are treated with strict confidentiality and anonymity.</li>
+            <li>False reports may result in disciplinary action.</li>
+            <li>This form should be submitted to the Office of Student Affairs or through the online portal.</li>
+            <li>For immediate assistance, contact campus security at [contact number].</li>
+        </ul>
+    </div>
+
+    <div class="signature-section">
+        <h3>For Official Use Only</h3>
+
+        <div class="form-field">
+            <label>Received by:</label>
+            <input type="text" placeholder="Office personnel name">
+        </div>
+
+        <div class="form-field">
+            <label>Date Received:</label>
+            <input type="date">
+        </div>
+
+        <div class="form-field">
+            <label>Action Taken:</label>
+            <textarea placeholder="Official response and actions taken."></textarea>
+        </div>
+    </div>
+
+</body>
+</html>
